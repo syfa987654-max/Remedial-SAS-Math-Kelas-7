@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remedial SAS Ganjil - Matematika Kelas 7 MTs</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f7fa 0%, #fff9c4 50%, #e1f5fe 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #1e293b;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .container {
+      width: 100%;
+      max-width: 640px;
+      background: #ffffff;
+      padding: 26px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.14);
+      border: 2px solid #bae6fd;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .badge-top {
+      background: #fef08a;
+      color: #854d0e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      display: inline-block;
+      letter-spacing: 0.5px;
+    }
+    .header h2 {
+      margin: 8px 0 4px;
+      color: #0284c7;
+      font-size: 21px;
+    }
+    .header p {
+      margin: 0;
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .petunjuk {
+      background: #f0f9ff;
+      border: 1.5px dashed #38bdf8;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .petunjuk b.judul {
+      color: #0369a1;
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .petunjuk ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .petunjuk li {
+      margin-bottom: 4px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #f8fafc;
+      transition: 0.2s;
+    }
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      background: #ffffff;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #0369a1, #0284c7); }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+    .btn-success:hover { background: linear-gradient(135deg, #059669, #047857); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Modal Peringatan */
+    #modalPeringatan {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(185, 28, 28, 0.95);
+      color: white;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      z-index: 9999;
+      padding: 24px;
+    }
+    #modalPeringatan button {
+      margin-top: 18px;
+      padding: 12px 24px;
+      background: white;
+      color: #b91c1c;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    /* Custom Notification Toast (Pengganti alert) */
+    #toastPesan {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 9998;
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+
+  <!-- Modal Peringatan Curang -->
+  <div id="modalPeringatan">
+    <h1 style="margin:0 0 10px;font-size:24px;">⚠️ PELANGGARAN TERDETEKSI!</h1>
+    <p id="teksAlasan" style="font-size:17px;font-weight:600;max-width:460px;margin:0 0 8px;"></p>
+    <p style="font-size:14px;opacity:0.9;margin:0;">Aktivitas ini otomatis tercatat dan dilaporkan ke Spreadsheet nilai guru.</p>
+    <button onclick="tutupModal()">Saya Mengerti &amp; Kembali Mengerjakan</button>
+  </div>
+
+  <!-- Toast Notifikasi Validasi -->
+  <div id="toastPesan"></div>
+
+  <div class="container">
+    <div class="header">
+      <span class="badge-top">MATEMATIKA KELAS VII MTs</span>
+      <h2>Remedial SAS Ganjil</h2>
+      <p>Bilangan Bulat &bull; Bilangan Rasional &bull; Rasio</p>
+    </div>
+
+    <!-- Layar Awal: Identitas & Petunjuk -->
+    <div id="a">
+      <div class="petunjuk">
+        <b class="judul">📌 Petunjuk Pengerjaan:</b>
+        <ol>
+          <li>Isi <b>Nama Lengkap</b> dan pilih <b>Kelas (7.1 atau 7.2)</b>.</li>
+          <li>Terdapat <b>10 soal</b> yang muncul <b>1 soal per layar</b>.</li>
+          <li>Dilarang pindah tab, membuka aplikasi lain, atau memakai <b>Layar Belah (Split Screen)</b>.</li>
+          <li>Nilai akhir langsung muncul setelah jawaban dikirim.</li>
+        </ol>
+      </div>
+
+      <div class="form-group">
+        <label for="nm">Nama Lengkap</label>
+        <input type="text" id="nm" placeholder="Ketik nama lengkap Anda...">
+      </div>
+
+      <div class="form-group">
+        <label for="kl">Kelas</label>
+        <select id="kl">
+          <option value="">-- Pilih Kelas --</option>
+          <option value="7.1">7.1</option>
+          <option value="7.2">7.2</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" onclick="mulai()" style="margin-top:6px;">Mulai Mengerjakan</button>
+    </div>
+
+    <!-- Layar Soal -->
+    <div id="b" hidden></div>
+
+    <!-- Layar Hasil / Status Pengiriman -->
+    <div id="st" style="text-align:center;"></div>
+  </div>
+
+  <script>
+    // URL Web App Google Apps Script Anda
+    var U = 'https://script.google.com/macros/s/AKfycbwc39G1UZoiWS35WXDL72X0BqsKKOoqzE01Iq-Z06o2_X2OopDmmqlyG4NdElxMwK1mFg/exec';
+    
+    var sent = 0, step = 0, ans = [], log = [], aktif = 0, jeda = 0;
+    var w0 = window.innerWidth, h0 = window.innerHeight;
+
+    // Bank 10 Soal Matematika Kelas 7 (6 PG, 2 Benar/Salah, 2 Menjodohkan)
+    var Q = [
+      ['Pilihan Ganda', 'Hasil dari (−12) + 7 − (−5) adalah...', ['−10', '−4', '0', '10'], 2],
+      ['Pilihan Ganda', 'Suhu di dalam kulkas mula-mula −4°C. Setelah listrik padam, suhunya naik 9°C. Suhu di dalam kulkas sekarang adalah...', ['−13°C', '−5°C', '5°C', '13°C'], 2],
+      ['Pilihan Ganda', 'Hasil dari 1/2 + 3/4 adalah...', ['4/6', '5/4', '3/8', '1/4'], 1],
+      ['Pilihan Ganda', 'Bentuk paling sederhana dari perbandingan 24 : 36 adalah...', ['2 : 3', '3 : 4', '4 : 6', '6 : 9'], 0],
+      ['Benar / Salah', 'Pernyataan: Hasil perkalian bilangan bulat negatif (−6) × (−4) adalah −24.', ['Benar', 'Salah'], 1],
+      ['Benar / Salah', 'Pernyataan: Pecahan 3/5 senilai dengan bentuk desimal 0,6.', ['Benar', 'Salah'], 0],
+      ['Menjodohkan', 'Jodohkan bentuk pecahan campuran 2 1/4 dengan bentuk pecahan biasanya:', ['A. 7/4', 'B. 9/4', 'C. 8/4'], 1],
+      ['Menjodohkan', 'Jodohkan masalah berikut: Harga 3 buku tulis adalah Rp15.000,00. Harga 5 buku tulis yang sama adalah...', ['A. Rp25.000,00', 'B. Rp20.000,00', 'C. Rp30.000,00'], 0],
+      ['Pilihan Ganda', 'Sebuah mobil menempuh jarak 120 km dengan menghabiskan 10 liter bensin. Jarak yang dapat ditempuh jika tersedia 15 liter bensin adalah...', ['150 km', '160 km', '180 km', '200 km'], 2],
+      ['Pilihan Ganda', 'Urutan bilangan rasional berikut dari yang terkecil ke terbesar adalah...', ['0,5 ; 1/4 ; 75%', '75% ; 0,5 ; 1/4', '1/4 ; 75% ; 0,5', '1/4 ; 0,5 ; 75%'], 3]
+    ];
+
+    function E(x) { return document.getElementById(x); }
+
+    function tampilToast(pesan) {
+      var t = E('toastPesan');
+      t.textContent = pesan;
+      t.style.display = 'block';
+      setTimeout(function() { t.style.display = 'none'; }, 2800);
+    }
+
+    // Fungsi Pencatat Pelanggaran
+    function catat(t) {
+      if (!aktif || jeda) return;
+      jeda = 1;
+      setTimeout(function() { jeda = 0; }, 2000);
+
+      var jam = new Date().toLocaleTimeString('id-ID');
+      log.push('[' + jam + '] ' + t);
+      E('teksAlasan').textContent = 'Alasan: ' + t;
+      E('modalPeringatan').style.display = 'flex';
+    }
+
+    function tutupModal() {
+      E('modalPeringatan').style.display = 'none';
+      w0 = window.innerWidth;
+      h0 = window.innerHeight;
+    }
+
+    // Sensor Anti-Curang
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden && aktif) catat('Keluar dari halaman/tab soal');
+    });
+    window.addEventListener('blur', function() {
+      if (aktif) catat('Membuka jendela/aplikasi lain');
+    });
+    window.addEventListener('resize', function() {
+      if (aktif && (Math.abs(h0 - window.innerHeight) > 220 || Math.abs(w0 - window.innerWidth) > 150)) {
+        catat('Terdeteksi Layar Belah (Split Screen)');
+      }
+    });
+    document.addEventListener('copy', function(e) {
+      if (aktif) {
+        e.preventDefault();
+        catat('Mencoba menyalin teks soal');
+      }
+    });
+
+    function mulai() {
+      if (!E('nm').value.trim() || !E('kl').value) {
+        tampilToast('Harap isi Nama Lengkap dan pilih Kelas dulu!');
+        return;
+      }
+      w0 = window.innerWidth;
+      h0 = window.innerHeight;
+      aktif = 1;
+      E('a').hidden = true;
+      E('b').hidden = false;
+      tampil();
+    }
+
+    function tampil() {
+      var q = Q[step], pct = Math.round((step + 1) / Q.length * 100);
+      var h = '<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#0284c7;margin-bottom:6px;">' +
+                '<span>Soal ' + (step + 1) + ' dari ' + Q.length + '</span>' +
+                '<span>' + pct + '%</span>' +
+              '</div>' +
+              '<div style="height:9px;background:#e2e8f0;border-radius:10px;margin-bottom:16px;overflow:hidden;">' +
+                '<div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#0ea5e9,#10b981);border-radius:10px;transition:width 0.3s;"></div>' +
+              '</div>' +
+              '<span style="background:#dcfce7;color:#166534;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;display:inline-block;">' + q[0] + '</span>' +
+              '<p style="background:#f8fafc;padding:14px;border-left:4px solid #0ea5e9;border-radius:10px;font-weight:600;font-size:15.5px;line-height:1.5;margin:12px 0 16px;">' + (step + 1) + '. ' + q[1] + '</p>';
+
+      if (q[0] === 'Menjodohkan') {
+        h += '<select id="sel" style="width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;font-size:15px;">' +
+             '<option value="">-- Pilih Pasangan Jawaban --</option>';
+        q[2].forEach(function(o, j) {
+          h += '<option value="' + j + '"' + (ans[step] === j ? ' selected' : '') + '>' + o + '</option>';
+        });
+        h += '</select>';
+      } else {
+        q[2].forEach(function(o, j) {
+          var lbl = q[0] === 'Benar / Salah' ? o : 'ABCD'[j] + '. ' + o;
+          h += '<label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid #e2e8f0;border-radius:10px;margin-bottom:9px;cursor:pointer;background:#fff;font-size:15px;">' +
+               '<input type="radio" name="opt" value="' + j + '"' + (ans[step] === j ? ' checked' : '') + ' style="transform:scale(1.2);accent-color:#0284c7;"> ' + lbl +
+               '</label>';
+        });
+      }
+
+      h += '<div style="display:flex;gap:10px;margin-top:20px;">';
+      if (step > 0) {
+        h += '<button class="btn btn-secondary" style="flex:1;" onclick="nav(-1)">&larr; Sebelumnya</button>';
+      }
+      if (step < Q.length - 1) {
+        h += '<button class="btn btn-primary" style="flex:2;" onclick="nav(1)">Selanjutnya &rarr;</button>';
+      } else {
+        h += '<button class="btn btn-success" id="btnKirim" style="flex:2;" onclick="kirim()">Selesai &amp; Kirim ✅</button>';
+      }
+      h += '</div>';
+      E('b').innerHTML = h;
+    }
+
+    function ambil() {
+      if (Q[step][0] === 'Menjodohkan') {
+        var v = E('sel').value;
+        return v === '' ? -1 : +v;
+      }
+      var r = document.querySelector('input[name="opt"]:checked');
+      return r ? +r.value : -1;
+    }
+
+    function nav(d) {
+      var v = ambil();
+      if (d === 1 && v < 0) {
+        tampilToast('Silakan pilih jawaban terlebih dahulu!');
+        return;
+      }
+      if (v >= 0) ans[step] = v;
+      step += d;
+      tampil();
+    }
+
+    function kirim() {
+      var v = ambil();
+      if (v < 0) {
+        tampilToast('Silakan pilih jawaban untuk soal terakhir!');
+        return;
+      }
+      ans[step] = v;
+      if (sent) return;
+      sent = 1;
+      aktif = 0;
+
+      var b = 0, J = [];
+      Q.forEach(function(q, i) {
+        var x = ans[i];
+        var status = (x === q[3]) ? '✓' : '✗';
+        if (x === q[3]) b++;
+        var teksJwb = (q[0] === 'Benar / Salah') ? q[2][x] : 'ABCD'[x];
+        J.push((i + 1) + ':' + teksJwb + '(' + status + ')');
+      });
+
+      var s = Math.round(b / Q.length * 100);
+      var pel = log.length ? 'TERDETEKSI (' + log.length + 'x): ' + log.join(' | ') : 'Bersih';
+
+      // Mengirim parameter sesuai urutan kolom A - H di Spreadsheet
+      var d = new URLSearchParams({
+        nama: E('nm').value.trim(),
+        kelas: E('kl').value,
+        skor: s,
+        benar: b,
+        total: Q.length,
+        jawaban: J.join(', '),
+        pelanggaran: pel
+      });
+
+      E('b').hidden = true;
+      E('st').innerHTML = '<p style="font-weight:700;color:#0284c7;padding:20px 0;">⏳ Sedang menyimpan nilai ke Spreadsheet...</p>';
+
+      fetch(U, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: d
+      }).then(function() {
+        E('st').innerHTML =
+          '<div style="background:linear-gradient(135deg,#ecfdf5,#f0f9ff);border:2px solid #6ee7b7;border-radius:16px;padding:26px 20px;">' +
+            '<div style="font-size:36px;margin-bottom:6px;">🎉</div>' +
+            '<div style="font-size:15px;color:#065f46;font-weight:800;">JAWABAN BERHASIL TERKIRIM!</div>' +
+            '<div style="font-size:14px;color:#475569;margin:6px 0 18px;"><b>' + E('nm').value.trim() + '</b> &bull; Kelas <b>' + E('kl').value + '</b></div>' +
+            '<div style="font-size:12px;color:#64748b;font-weight:700;letter-spacing:1px;">NILAI / SKOR AKHIR</div>' +
+            '<div style="font-size:60px;font-weight:800;color:#0284c7;line-height:1.1;margin:8px 0;">' + s + '</div>' +
+            '<p style="font-size:12.5px;color:#64748b;margin:14px 0 0;">Nilai Anda sudah otomatis masuk ke data guru. Silakan tutup halaman ini.</p>' +
+          '</div>';
+      }).catch(function() {
+        sent = 0;
+        aktif = 1;
+        E('b').hidden = false;
+        E('st').innerHTML = '';
+        tampilToast('Gagal mengirim! Periksa koneksi internet Anda lalu coba kirim lagi.');
+      });
+    }
+  </script>
+</body>
+</html>
